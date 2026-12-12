@@ -356,3 +356,28 @@ body.big .wrap {
 .zoom button.on {
     background: var(--b)
 }
+
+/* ---- reference picture: tap to enlarge into the pieces panel ---- */
+.thumb {
+    cursor: zoom-in
+}
+
+.thumb.away {
+    visibility: hidden
+}
+
+.refbig {
+    display: block;
+    width: min(100%, 78vh);
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    cursor: zoom-out;
+    background: var(--slot)
+}
+
+.tray-panel.ref .tray {
+    display: none
+}
