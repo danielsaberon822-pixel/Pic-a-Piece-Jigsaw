@@ -31,7 +31,8 @@
 
     <div class="game" id="game">
       <div class="panel">
-        <h2>Puzzle board <img class="thumb" id="thumb" alt="Original picture preview"></h2>
+        <h2>Puzzle board <img class="thumb" id="thumb" alt="Original picture preview. Tap to enlarge"
+            title="Tap to enlarge the reference picture"></h2>
         <div class="board" id="board"></div>
         <canvas id="view" hidden></canvas>
         <div class="zoom" id="zoom" hidden>
@@ -45,8 +46,9 @@
           scroll or pinch to zoom.</p>
       </div>
       <div class="panel tray-panel">
-        <h2>Scrambled pieces <span id="left"></span></h2>
+        <h2><span id="trayTitle">Scrambled pieces</span> <span id="left"></span></h2>
         <div class="tray" id="tray"></div>
+        <img class="refbig" id="refbig" alt="Original picture. Tap to shrink" title="Tap to shrink" hidden>
         <p class="tip">Drag a piece onto the board, or tap a piece and then tap a square. Red marks a tab that collides
           with a neighbor.</p>
       </div>
