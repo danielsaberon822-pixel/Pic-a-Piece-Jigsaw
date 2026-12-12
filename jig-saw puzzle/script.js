@@ -48,7 +48,7 @@
     N = +$("size").value; big = N >= BIG_FROM;
     moves = 0; secs = 0; sel = null; selPos = -1; hoverPos = -1; done = false; hint = false; $("hint").classList.remove("on");
     clearInterval(timer); timer = null;
-    $("thumb").src = img; $("win").classList.remove("show");
+    $("thumb").src = img; $("refbig").src = img; setRef(false); $("win").classList.remove("show");
     $("game").classList.toggle("big", big); document.body.classList.toggle("big", big);
     board.hidden = big; view.hidden = !big; $("zoom").hidden = !big; $("bigtip").hidden = !big;
     board.innerHTML = ""; trayEl.innerHTML = "";
@@ -293,6 +293,21 @@
   window.addEventListener("resize", function () {
     clearTimeout(rt); rt = setTimeout(function () { if (big) { fitView(); drawBig() } }, 150);
   });
+
+  /* ---------- reference picture: thumbnail <-> enlarged in the pieces panel ---------- */
+  var refOn = false, trayTop = 0;
+  function setRef(on) {
+    if (on === refOn) return;
+    if (on) trayTop = trayEl.scrollTop;
+    refOn = on;
+    $("refbig").hidden = !on;
+    document.querySelector(".tray-panel").classList.toggle("ref", on);
+    $("thumb").classList.toggle("away", on);
+    $("trayTitle").textContent = on ? "Reference picture" : "Scrambled pieces";
+    if (!on) trayEl.scrollTop = trayTop;
+  }
+  $("thumb").addEventListener("click", function () { setRef(true) });
+  $("refbig").addEventListener("click", function () { setRef(false) });
 
   /* ---------- buttons ---------- */
   $("file").addEventListener("change", function (e) { var f = e.target.files[0]; if (f) fromFile(f); e.target.value = "" });
