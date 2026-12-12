@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Pic-a-Piece Jigsaw</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <h1><span>Pic-a-</span><span>Piece</span> <span>Jigsaw</span></h1>
+    <p class="sub">Upload any photo, we’ll cut it into pieces, and you put it back together.</p>
+
+    <div class="bar">
+      <div class="stat"><small>Time</small><b id="time">0:00</b></div>
+      <div class="stat"><small>Moves</small><b id="moves">0</b></div>
+      <div class="stat"><small>Done</small><b id="prog">0%</b></div>
+      <div class="sp"></div>
+      <label class="btn up">📷 Upload picture<input id="file" type="file" accept="image/*" hidden></label>
+      <select id="size" aria-label="Difficulty">
+        <option value="3">3 × 3 · Easy</option>
+        <option value="6" selected>6 × 6 · Medium</option>
+        <option value="10">10 × 10 · Hard</option>
+        <option value="20">20 × 20 · Expert (400 pieces)</option>
+      </select>
+      <button class="sh" id="shuffle">🔀 Shuffle</button>
+      <button class="rs" id="restart">↻ Restart</button>
+    </div>
+
+    <div class="game" id="game">
+      <div class="panel">
+        <h2>Puzzle board <img class="thumb" id="thumb" alt="Original picture preview"></h2>
+        <div class="board" id="board"></div>
+        <canvas id="view" hidden></canvas>
+        <div class="zoom" id="zoom" hidden>
+          <button id="zin" aria-label="Zoom in">＋</button>
+          <button id="zout" aria-label="Zoom out">－</button>
+          <button id="zfit">⤢ Fit</button>
+          <button id="hint">💡 Show correct</button>
+        </div>
+        <p class="tip" id="bigtip" hidden>Drag a piece from the tray onto an empty square (or tap a piece, then tap a
+          square). Tap a placed piece to move it. Drag the board to pan, scroll or pinch to zoom.</p>
+      </div>
+      <div class="panel tray-panel">
+        <h2>Scrambled pieces <span id="left"></span></h2>
+        <div class="tray" id="tray"></div>
+        <p class="tip">Drag a piece onto the board, or tap a piece and then tap a square.</p>
+      </div>
+    </div>
+
+    <div class="win" id="win">
+      <h3>🎉 Puzzle complete!</h3>
+      <div id="winMsg"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
