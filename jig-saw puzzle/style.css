@@ -1,383 +1,782 @@
+/* =====================================================================
+   Sections:  1 Colors            7 Pieces and tray
+              2 Page              8 Big board (canvas)
+              3 Stats, buttons    9 Reference picture
+              4 Progress bar     10 Win banner
+              5 Layout, panels   11 Animations
+              6 Small board      12 Reduced motion
+   ===================================================================== */
+
+
+/* ---------- 1. COLORS ---------- */
 :root {
-    --bg: #fff7ec;
-    --card: #ffffff;
-    --ink: #2b2350;
-    --muted: #6b6490;
-    --line: #e6dcc8;
-    --a: #7c4dff;
-    --b: #ff5c8a;
-    --c: #ffb703;
-    --d: #12b5a6;
-    --slot: #f3ecff;
+    --page: rgb(255, 247, 236);
+    --card: rgb(255, 255, 255);
+    --text: rgb(43, 35, 80);
+    --muted: rgb(107, 100, 144);
+    --border: rgb(230, 220, 200);
+    --slot: rgb(243, 236, 255);
+
+    --purple: rgb(124, 77, 255);
+    --pink: rgb(255, 92, 138);
+    --yellow: rgb(255, 183, 3);
+    --teal: rgb(18, 181, 166);
+    --white: rgb(255, 255, 255);
+    --navy: rgb(43, 35, 80);
+
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px)
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (prefers-color-scheme:dark) {
+/* Dark mode: only the neutral colors change */
+@media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg: #17132b;
-        --card: #221c3f;
-        --ink: #f4f0ff;
-        --muted: #b3abd6;
-        --line: #3a3166;
-        --slot: #2d2552;
-        color-scheme: dark
+        --page: rgb(23, 19, 43);
+        --card: rgb(34, 28, 63);
+        --text: rgb(244, 240, 255);
+        --muted: rgb(179, 171, 214);
+        --border: rgb(58, 49, 102);
+        --slot: rgb(45, 37, 82);
+        color-scheme: dark;
     }
 }
 
 :root[data-theme="dark"] {
-    --bg: #17132b;
-    --card: #221c3f;
-    --ink: #f4f0ff;
-    --muted: #b3abd6;
-    --line: #3a3166;
-    --slot: #2d2552;
-    color-scheme: dark
+    --page: rgb(23, 19, 43);
+    --card: rgb(34, 28, 63);
+    --text: rgb(244, 240, 255);
+    --muted: rgb(179, 171, 214);
+    --border: rgb(58, 49, 102);
+    --slot: rgb(45, 37, 82);
+    color-scheme: dark;
 }
 
+
+/* ---------- 2. PAGE ---------- */
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 html {
-    scroll-padding-top: env(safe-area-inset-top, 0px)
+    scroll-padding-top: env(safe-area-inset-top, 0px);
 }
 
 body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--text);
     font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
-    min-height: 100vh
 }
 
 .wrap {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 18px 16px 32px
+    padding: 18px 16px 32px;
 }
+
+body.big .wrap {
+    max-width: 1400px;
+}
+
+/* big levels get a wider page */
 
 h1 {
     margin: 0;
     font-size: clamp(26px, 5vw, 38px);
-    letter-spacing: -.5px
+    letter-spacing: -0.5px;
 }
 
 h1 span:nth-child(1) {
-    color: var(--a)
+    color: var(--purple);
 }
 
 h1 span:nth-child(2) {
-    color: var(--b)
+    color: var(--pink);
 }
 
 h1 span:nth-child(3) {
-    color: var(--d)
+    color: var(--teal);
 }
 
 .sub {
+    margin: 4px 0 14px;
     color: var(--muted);
-    margin: 4px 0 14px
 }
 
+.tip {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* ---------- 3. STATS AND BUTTONS ---------- */
 .bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
     align-items: center;
-    margin-bottom: 14px
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.spacer {
+    flex: 1;
 }
 
 .stat {
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 14px;
+    min-width: 96px;
     padding: 8px 14px;
-    min-width: 96px
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
 }
 
 .stat small {
     display: block;
-    color: var(--muted);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .6px
+    letter-spacing: 0.6px;
+    color: var(--muted);
 }
 
 .stat b {
+    display: inline-block;
     font-size: 24px;
-    font-variant-numeric: tabular-nums
-}
-
-.sp {
-    flex: 1
+    font-variant-numeric: tabular-nums;
 }
 
 button,
 select,
 .btn {
-    font: inherit;
-    font-weight: 800;
+    padding: 11px 16px;
     border: 0;
     border-radius: 12px;
-    padding: 11px 16px;
+    font: inherit;
+    font-weight: 800;
+    color: var(--white);
     cursor: pointer;
-    color: #fff;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, .18)
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    transition: transform 0.12s, filter 0.12s, box-shadow 0.12s;
+}
+
+button:hover:not(:active),
+.btn:hover:not(:active) {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
 }
 
 button:active,
 .btn:active {
     transform: translateY(2px);
-    box-shadow: none
+    box-shadow: none;
 }
 
-.up {
-    background: var(--a)
+.upload {
+    background: var(--purple);
 }
 
-.sh {
-    background: var(--c);
-    color: #2b2350
+.shuffle {
+    background: var(--yellow);
+    color: var(--navy);
 }
 
-.rs {
-    background: var(--b)
+.restart {
+    background: var(--pink);
 }
 
 select {
     background: var(--card);
-    color: var(--ink);
-    border: 2px solid var(--line)
+    color: var(--text);
+    border: 2px solid var(--border);
 }
 
+
+/* ---------- 4. PROGRESS BAR ---------- */
+.progress {
+    height: 8px;
+    margin: -4px 0 14px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--border);
+}
+
+.progress i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--yellow), var(--teal));
+    transition: width 0.5s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+
+/* ---------- 5. LAYOUT AND PANELS ---------- */
 .game {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px
+    gap: 16px;
 }
 
-@media(max-width:760px) {
+.game.big {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
     .game {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .game.big {
+        grid-template-columns: 1fr;
     }
 }
 
 .panel {
+    padding: 14px;
     background: var(--card);
-    border: 2px solid var(--line);
+    border: 2px solid var(--border);
     border-radius: 20px;
-    padding: 14px
 }
 
 .panel h2 {
-    margin: 0 0 10px;
-    font-size: 15px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .8px;
     display: flex;
     justify-content: space-between;
-    align-items: center
+    align-items: center;
+    margin: 0 0 10px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
 }
 
+
+/* ---------- 6. SMALL BOARD (3x3 and 6x6) ---------- */
 .board {
     display: grid;
-    aspect-ratio: 1;
     width: 100%;
-    gap: 0;
+    aspect-ratio: 1;
     background: var(--slot);
-    border-radius: 12px
+    border-radius: 12px;
 }
 
 .slot {
     position: relative;
     min-width: 0;
     min-height: 0;
-    border: 1px dashed var(--line)
+    border: 1px dashed var(--border);
+    transition: background 0.15s;
 }
 
 .slot.over {
-    outline: 3px solid var(--d);
-    outline-offset: -3px
+    outline: 3px solid var(--teal);
+    outline-offset: -3px;
+    background: rgba(18, 181, 166, 0.22);
 }
 
+.game.armed .slot:hover {
+    background: rgba(18, 181, 166, 0.22);
+}
+
+/* a piece is selected: preview where it goes */
+
+
+/* ---------- 7. PIECES AND TRAY ---------- */
 .tray {
-    display: grid;
     --ts: 64px;
+    /* piece size, set by the script */
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--ts), 1fr));
-    gap: calc(var(--ts)*.64);
+    gap: calc(var(--ts) * 0.64);
+    /* room for the tabs */
+    padding: calc(var(--ts) * 0.34);
     min-height: 120px;
     align-content: start;
+    background: var(--slot);
     border-radius: 12px;
-    padding: calc(var(--ts)*.34);
-    background: var(--slot)
 }
 
 .tray.over {
-    outline: 3px dashed var(--d)
+    outline: 3px dashed var(--teal);
+}
+
+.game.big .tray {
+    max-height: 78vh;
+    overflow: auto;
 }
 
 .piece {
     position: relative;
-    cursor: grab;
+    width: 100%;
     aspect-ratio: 1;
-    width: 100%
+    cursor: grab;
+    transition: opacity 0.15s;
 }
 
+.slot .piece {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.piece.dragging {
+    opacity: 0.35;
+}
+
+.piece.sel {
+    z-index: 3;
+}
+
+/* the drawing is bigger than the square, so the tabs can stick out */
 .piece svg {
     position: absolute;
     left: -30%;
     top: -30%;
     width: 160%;
     height: 160%;
+    overflow: visible;
     pointer-events: none;
-    overflow: visible
+    transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.16s;
 }
 
 .tray .piece svg {
-    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35))
-}
-
-.slot .piece {
-    height: 100%;
-    aspect-ratio: auto
-}
-
-.piece.sel {
-    z-index: 3
-}
-
-.piece.sel svg {
-    filter: drop-shadow(0 0 3px var(--b)) drop-shadow(0 0 3px var(--b))
-}
-
-.piece.ok {
-    cursor: default
-}
-
-.thumb {
-    width: 64px;
-    height: 64px;
-    border-radius: 10px;
-    border: 2px solid var(--line);
-    object-fit: cover
-}
-
-.win {
-    display: none;
-    margin-top: 14px;
-    text-align: center;
-    padding: 16px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, var(--a), var(--b));
-    color: #fff
-}
-
-.win.show {
-    display: block
-}
-
-.win h3 {
-    margin: 0 0 4px;
-    font-size: 26px
-}
-
-.tip {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 12px;
-    text-align: center
-}
-
-/* ---- big puzzles (canvas mode) ---- */
-[hidden] {
-    display: none !important
-}
-
-.game.big {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr)
-}
-
-.game.big .tray {
-    max-height: 78vh;
-    overflow: auto
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
 }
 
 .game.big .tray .piece svg {
-    filter: none
+    filter: none;
+}
+
+/* 400 shadows would be slow */
+.tray .piece:hover svg {
+    transform: translateY(-3px) scale(1.08);
+}
+
+.piece.sel svg {
+    transform: scale(1.16) rotate(-3deg);
+    filter: drop-shadow(0 0 3px var(--pink)) drop-shadow(0 0 3px var(--pink));
 }
 
 .game.big .tray .piece.sel svg {
-    filter: drop-shadow(0 0 2px var(--b)) drop-shadow(0 0 2px var(--b))
+    filter: drop-shadow(0 0 2px var(--pink)) drop-shadow(0 0 2px var(--pink));
 }
 
-body.big .wrap {
-    max-width: 1400px
+.clash {
+    animation: clash-pulse 1.1s ease-in-out infinite;
 }
 
-@media(max-width:860px) {
-    .game.big {
-        grid-template-columns: 1fr
-    }
+/* red colliding tab */
+
+
+/* ---------- 8. BIG BOARD (10x10 and 20x20) ---------- */
+.viewwrap {
+    position: relative;
+    width: min(100%, 78vh);
+    margin: 0 auto;
 }
 
 #view {
     display: block;
-    width: min(100%, 78vh);
+    width: 100%;
     aspect-ratio: 1;
-    margin: 0 auto;
-    border-radius: 12px;
     background: var(--slot);
+    border: 2px solid var(--border);
+    border-radius: 12px;
     touch-action: none;
     cursor: grab;
-    border: 2px solid var(--line)
 }
 
 #view:active {
-    cursor: grabbing
+    cursor: grabbing;
+}
+
+.game.armed #view {
+    cursor: crosshair;
+}
+
+#fx {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    pointer-events: none;
 }
 
 .zoom {
     display: flex;
-    gap: 8px;
     flex-wrap: wrap;
     justify-content: center;
-    margin-top: 12px
+    gap: 8px;
+    margin-top: 12px;
 }
 
 .zoom button {
-    background: var(--d);
-    padding: 9px 14px
+    padding: 9px 14px;
+    background: var(--teal);
 }
 
 .zoom button.on {
-    background: var(--b)
+    background: var(--pink);
 }
 
-/* ---- reference picture: tap to enlarge into the pieces panel ---- */
+
+/* ---------- 9. REFERENCE PICTURE ---------- */
 .thumb {
-    cursor: zoom-in
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    cursor: zoom-in;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    transition: transform 0.15s;
+}
+
+.thumb:hover {
+    transform: scale(1.08);
 }
 
 .thumb.away {
-    visibility: hidden
+    visibility: hidden;
 }
+
+/* the picture moved into the tray panel */
 
 .refbig {
     display: block;
     width: min(100%, 78vh);
     aspect-ratio: 1;
-    object-fit: cover;
     margin: 0 auto;
-    border-radius: 12px;
-    border: 2px solid var(--line);
+    object-fit: cover;
     cursor: zoom-out;
-    background: var(--slot)
+    background: var(--slot);
+    border: 2px solid var(--border);
+    border-radius: 12px;
 }
 
-.tray-panel.ref .tray {
-    display: none
+#trayPanel.ref .tray {
+    display: none;
+}
+
+
+/* ---------- 10. WIN BANNER AND CONFETTI ---------- */
+.win {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    text-align: center;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: 18px;
+}
+
+.win.show {
+    display: block;
+}
+
+.win h3 {
+    margin: 0 0 4px;
+    font-size: 26px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+
+/* ---------- 11. ANIMATIONS ---------- */
+@keyframes drop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-26px) scale(0.7) rotate(-6deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes piece-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.4) rotate(-12deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.55);
+    }
+
+    60% {
+        transform: scale(1.18);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-9%) rotate(-4deg);
+    }
+
+    40% {
+        transform: translateX(8%) rotate(4deg);
+    }
+
+    60% {
+        transform: translateX(-5%);
+    }
+
+    80% {
+        transform: translateX(3%);
+    }
+}
+
+@keyframes cheer {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    35% {
+        transform: translateY(-14%) scale(1.08);
+    }
+
+    60% {
+        transform: translateY(2%);
+    }
+}
+
+@keyframes bump {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.3);
+        color: var(--pink);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes wobble {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(-5deg) scale(1.05);
+    }
+
+    60% {
+        transform: rotate(4deg) scale(1.05);
+    }
+}
+
+@keyframes clash-pulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes win-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+    }
+
+    60% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ref-in {
+    from {
+        opacity: 0;
+        transform: scale(0.55);
+        transform-origin: 0 0;
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        transform-origin: 0 0;
+    }
+}
+
+@keyframes thumb-back {
+    0% {
+        transform: scale(0.4);
+        opacity: 0.2;
+    }
+
+    70% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 92, 138, 0);
+    }
+
+    40% {
+        box-shadow: 0 0 0 10px rgba(255, 92, 138, 0.35), 0 0 40px 8px rgba(255, 183, 3, 0.55);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 92, 138, 0);
+    }
+}
+
+/* page opening */
+h1 span {
+    display: inline-block;
+    animation: drop-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+h1 span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+h1 span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.sub {
+    animation: fade-up 0.5s 0.1s both;
+}
+
+.bar {
+    animation: fade-up 0.5s 0.2s both;
+}
+
+.progress {
+    animation: fade-up 0.5s 0.25s both;
+}
+
+.game .panel {
+    animation: fade-up 0.6s 0.3s both;
+}
+
+.game .panel+.panel {
+    animation-delay: 0.42s;
+}
+
+/* game feedback (the script adds and removes these classes) */
+.bump {
+    animation: bump 0.35s;
+}
+
+button.go {
+    animation: wobble 0.45s;
+}
+
+.piece.enter {
+    animation: piece-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(var(--i, 0) * 22ms);
+}
+
+.piece.pop {
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.piece.shake {
+    animation: shake 0.4s;
+}
+
+.piece.cheer {
+    animation: cheer 0.7s ease-in-out;
+    animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+.win.show {
+    animation: win-in 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.refbig.in {
+    animation: ref-in 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.thumb.back {
+    animation: thumb-back 0.4s;
+}
+
+.game.solved .board,
+.game.solved #view {
+    animation: glow 1.1s ease-out 2;
+}
+
+
+/* ---------- 12. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
